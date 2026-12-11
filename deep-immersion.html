@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b2a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Language Lard · V4.1</title>
+<style>
+:root{--ink:#25372e;--paper:#f3ecd9;--muted:#6d776a;--line:#d6cfb9;--green:#345d4a;--gold:#d9ab58;--h:100dvh}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#172b2a;font-family:system-ui,-apple-system,sans-serif;color:var(--ink)}body{position:fixed;inset:0}button,input{font:inherit}button{cursor:pointer;touch-action:manipulation;color:inherit;border:0;background:none}button:disabled{opacity:.35;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid #b3823a;outline-offset:2px}#app{position:absolute;inset:0;margin:auto;max-width:520px;height:var(--h);display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--paper);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);overflow:hidden}header{display:flex;align-items:center;justify-content:space-between;padding:9px 16px;border-bottom:1px solid var(--line);min-height:50px}header strong{font-family:Georgia,serif;font-size:22px;letter-spacing:-1px}header small{font-size:11px;color:var(--muted);display:block}#stats{font-size:12px;text-align:right;font-variant-numeric:tabular-nums}#main{min-height:0;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:12px 14px;gap:9px}nav{border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);background:#e9e0ca}nav button{padding:10px 3px;font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700;min-height:48px}nav button.active{background:#345d4a;color:#fff9e6}h1,h2,p{margin:0}h2{font:600 23px Georgia,serif}p{font-size:13px;line-height:1.35}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:800;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.sub{font-size:12px;color:var(--muted)}.primary,.secondary{min-height:40px;border-radius:7px;padding:8px 11px;font-weight:700;font-size:13px}.primary{background:var(--green);color:#fff8e5}.secondary{border:1px solid var(--line);background:#faf5e7}.bar{display:flex;gap:7px;flex-shrink:0}.bar>*{flex:1}.scene{position:relative;min-height:60px;flex:1;overflow:hidden;border:1px solid #b8b39d;border-radius:8px;background:#d7dbbb;display:grid;place-items:center}.scene svg{position:absolute;width:100%;height:100%;inset:0}.scene .objects{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:8px}.item{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px}.item .glyph{font-size:clamp(25px,8vw,48px);line-height:1.05;filter:drop-shadow(0 3px 1px #0002)}.quantity{display:inline-block;font:700 13px system-ui;background:#fff8e9;color:#25372e;border:1px solid #b8b39d;border-radius:4px;padding:2px 4px;vertical-align:middle;margin-left:2px}.item .swatch{height:9px;width:32px;border-radius:3px;border:1px solid #0003}.scene .item{min-width:48px;background:#fdf6dfd9;padding:9px;border-radius:8px;box-shadow:0 3px 0 #223d3130}.scene .item .glyph{font-size:clamp(30px,12vw,58px)}.scene .actor{font-size:clamp(28px,10vw,48px);filter:drop-shadow(0 3px 1px #0002)}.scene .action{font-size:12px;background:#f8efd7;padding:4px 7px;border-radius:4px;max-width:78px;text-align:center;font-weight:700}.utterance{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:6px 0;flex-shrink:0}.word{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:48px;max-width:120px;padding:5px 8px;border:1px solid #c9bfa5;border-radius:5px;background:#fff8e9;font:600 20px Georgia,serif;line-height:1.05}.word small{font:10px system-ui;color:#766f60;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}.word.marked{border-color:#79937d;background:#e1e8d5}.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex-shrink:0}.choice{border:1px solid var(--line);border-radius:6px;background:#fff8e9;min-height:62px;display:grid;place-items:center;padding:5px;font-size:11px;font-weight:600}.choice .glyph{font-size:26px}.choice .swatch{height:6px}.feedback{min-height:28px;font-size:12px;line-height:1.3;color:var(--green);display:flex;align-items:center}.map{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-height:0}.place{position:relative;border:1px solid #b9b49b;border-radius:7px;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:8px;min-height:0;background:#d7dbbb}.place svg{position:absolute;inset:0;width:100%;height:100%}.place span{position:relative;background:#fff8e9e8;padding:5px 7px;border-radius:4px;font-weight:700;font-size:13px}.place small{position:relative;font-size:10px;background:#fff8e9e8;align-self:flex-start;padding:2px 5px;border-radius:3px}.place.current{outline:2px solid var(--green);outline-offset:-2px}.dict{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:6px;flex:1;min-height:0}.entry{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);padding:5px 10px;background:#fff8e9;border-radius:6px;min-height:0}.entry strong{font:600 19px Georgia,serif}.entry small{display:block;font-size:10px;color:var(--muted)}.entry em{font-style:normal;font-size:13px;max-width:50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.empty{display:grid;place-items:center;flex:1;text-align:center;color:var(--muted)}.pagination{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}.pagination button{min-width:58px}.overlay{position:fixed;inset:0;background:#172b2ac9;z-index:20;display:none;align-items:center;justify-content:center;padding:12px}.overlay.open{display:flex}.sheet{width:min(100%,460px);max-height:100%;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}.sheet input{width:100%;min-height:44px;border:1px solid #a9aa92;border-radius:5px;background:#fffbf1;padding:9px;font-size:16px;color:var(--ink)}.sheet .confidence{display:flex;gap:5px}.confidence button{flex:1;font-size:12px;padding:8px 3px;border:1px solid var(--line);border-radius:4px}.confidence button.selected{background:#345d4a;color:white}.evidence{min-height:50px;background:#e8dfc8;border-radius:5px;padding:7px;font-size:12px;line-height:1.3}.sheet h2{font-size:25px}.sheet .close{font-size:24px;line-height:1;min-width:36px;min-height:36px}.keyboard .sheet{gap:6px;padding:10px}.keyboard .evidence,.keyboard .evidence-nav,.keyboard .editor-sub,.keyboard .confidence-label{display:none}.keyboard .sheet h2{font-size:20px}.keyboard .confidence button{padding:5px 3px}.keyboard .sheet .primary,.keyboard .sheet .secondary{min-height:34px;padding:5px}.note{font-size:11px;color:var(--muted)}.status{padding:7px 9px;background:#e6e4ce;border-radius:5px;font-size:12px}.label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}@media(max-height:550px){#main{padding:6px 10px;gap:5px}header{min-height:35px;padding:4px 10px}header strong{font-size:18px}nav button{min-height:35px;padding:5px}.scene .item{padding:4px}.word{font-size:17px;padding:3px 6px}.primary,.secondary{min-height:32px;padding:5px}.feedback{min-height:16px}.choice{min-height:43px}.choice .glyph{font-size:19px}.sub,p{font-size:11px}h2{font-size:18px}.map{gap:4px}.place{padding:4px}.dict{gap:3px}}
+
+/* A stationary editor: the native keyboard may cover the lower evidence area,
+   but the input and save controls never move or change size on focus. */
+#editor{position:fixed;inset:0;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 8px) 10px 0;overflow:hidden}
+#editor .sheet{margin:0;max-height:none;padding:10px;gap:7px;flex-shrink:0}
+#editor .sheet h2{font-size:23px}
+#editor .sheet .close{min-height:30px}
+#editor .sheet input{font-size:17px;min-width:0;min-height:43px}
+.edit-line{display:flex;align-items:center;gap:6px}.edit-line input{flex:1}.edit-line button{flex:0 0 auto;min-height:43px}
+#editor .confidence button{padding:7px 3px}
+#editor .evidence{display:flex;flex-direction:column;gap:4px;min-height:90px;align-items:center;text-align:center}
+#editor .evidence .item{padding:2px}
+#editor .evidence .glyph{font-size:30px}
+#editor .evidence .context-art{display:flex;align-items:center;justify-content:center;gap:7px}
+.action-icon{display:inline-flex;align-items:center;justify-content:center;gap:2px;font-size:18px;white-space:nowrap}
+.choice .action-icon{font-size:13px}.word small{font-size:10px;line-height:12px}
+.choices{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.choice{min-height:53px}.choice .item{flex-direction:row;gap:5px}
+.choice .item .glyph{font-size:23px}.choice .item .swatch{width:17px;height:17px}
+@media(max-height:550px){.choice{min-height:34px}.choice .item .glyph{font-size:18px}.choice .item .swatch{width:11px;height:11px}.scene{min-height:40px}.feedback{font-size:11px}}
+header strong .version{display:inline;font:700 10px system-ui;color:#637364;letter-spacing:0}.header-right{display:flex;align-items:center;gap:9px}.new-run{font-size:11px;font-weight:700;border:1px solid #a8b09a;border-radius:5px;background:#fff8e9;padding:7px 8px;min-height:34px;white-space:nowrap}@media(max-width:350px){header strong{font-size:17px}.header-right{gap:4px}#stats{font-size:10px}.new-run{padding:4px}} 
+/* Deep immersion: typography first, clues are a small contextual strip. */
+.immersion{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;overflow:hidden}
+.immersion .utterance{display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:flex-start;align-content:center;padding:0}
+.immersion .word{min-width:0;max-width:130px;border:0;border-bottom:1px solid #a9ae97;border-radius:0;background:none;padding:3px 3px 4px;font:600 clamp(18px,5.4vw,26px) Georgia,serif;line-height:1.05}
+.immersion .word.marked{border-color:#64856b;background:#e3e8d6}
+.immersion .word small{font:11px system-ui;line-height:1.2;max-width:120px;color:#556a53}
+.context-strip{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:14px;min-height:36px;padding:5px;background:#e8e2d0;border-radius:5px;line-height:1.1}
+.ctx-unit{display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.ctx-dot{width:12px;height:12px;border-radius:50%;border:1px solid #0003;display:inline-block}
+.ctx-symbol{font-size:16px}.ctx-count{font-size:11px;font-variant-numeric:tabular-nums}
+.ctx-divider{color:#92917b;padding:0 2px}.ctx-time{font-size:11px;color:#6e786a}
+.choices .choice{min-height:45px;padding:3px;overflow:hidden}.choice .context-strip{background:none;padding:1px;gap:4px;min-height:32px;font-size:12px}.choice .ctx-symbol{font-size:14px}
+#editor .evidence .utterance{display:block;padding:0;line-height:1.4;overflow-wrap:anywhere}
+#editor .evidence .context-strip{width:100%}
+@media(max-height:550px){.immersion{gap:4px;padding:4px 0}.immersion .word{font-size:17px;padding:2px}.immersion .word small{font-size:10px}.context-strip{min-height:25px;padding:2px}.choices .choice{min-height:30px}.choice .context-strip{min-height:24px}.feedback{min-height:15px}}
+</style>
+</head>
+<body>
+<div id="app"><header><div><strong>Language Lard <small class="version">V4.1</small></strong><small id="subtitle">Field expedition</small></div><div class="header-right"><div id="stats"></div><button class="new-run" data-action="reset">New run</button></div></header><main id="main"></main><nav id="nav"><button data-tab="explore">Explore</button><button data-tab="map">Map</button><button data-tab="dictionary">Dictionary</button></nav></div>
+<div id="editor" class="overlay" role="dialog" aria-modal="true" aria-label="Edit word"><div class="sheet"><div class="row"><h2 id="editWord"></h2><button class="close" id="closeEditor" aria-label="Close">×</button></div><div class="editor-sub sub">Your interpretation, not an official translation.</div><div class="edit-line"><input id="meaning" type="text" maxlength="50" placeholder="Your guess…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="primary" id="saveMeaning">Save</button></div><div class="confidence-label label">Confidence</div><div class="confidence" id="confidence"></div><div id="evidence" class="evidence"></div><div class="pagination evidence-nav"><button class="secondary" id="evPrev">←</button><span id="evCount" class="sub"></span><button class="secondary" id="evNext">→</button></div></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), pick=a=>a[Math.floor(Math.random()*a.length)], shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}, clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const N={apple:'🍎',pear:'🍐',bread:'🍞',cheese:'🧀',fish:'🐟',egg:'🥚',grapes:'🍇',carrot:'🥕',cup:'🥤',bowl:'🥣',bottle:'🫙',basket:'🧺',key:'🗝️',book:'📕',lamp:'🏮',hammer:'🔨',rope:'🪢',clock:'🕰️',bell:'🔔',coin:'🪙',flower:'🌼',leaf:'🍃',mushroom:'🍄',stone:'🪨',shell:'🐚',feather:'🪶',butterfly:'🦋',bird:'🐦',boat:'⛵',anchor:'⚓',net:'🕸️',chest:'🧰',sword:'⚔️',shield:'🛡️',crown:'👑',scroll:'📜',gem:'💎',ring:'💍',vase:'🏺',candle:'🕯️',mountain:'⛰️',tree:'🌳',bridge:'🌉',house:'🏠',tower:'🏰',well:'🪣'};
+const C={red:'#bb4f45',green:'#5d9658',blue:'#4d83be',yellow:'#e5bc42',purple:'#9469b6',white:'#fff8e7',black:'#333a3a',orange:'#da8846'};
+const A={give:'Give',take:'Take',show:'Show',hide:'Hide',buy:'Buy',sell:'Sell',open:'Open',close:'Close'};
+const Q=['one','two','three','four'];
+const places=[
+{name:'Harbor',desc:'Cargo and provisions',icon:'⚓',n:['fish','bread','apple','boat','anchor','net','bottle','shell'],colors:['red','green','blue','yellow'],acts:['give','take','show','hide'],need:0,bg:'#a8c6b8'},
+{name:'Market',desc:'Trade and requests',icon:'◈',n:['apple','pear','bread','cheese','egg','grapes','carrot','coin','basket','cup'],colors:['red','green','yellow','orange','purple'],acts:['buy','sell','give','take'],need:2,bg:'#e2bd85'},
+{name:'Workshop',desc:'Tools and mechanisms',icon:'⚒',n:['key','hammer','rope','lamp','clock','bell','chest','bowl','bottle'],colors:['red','blue','black','white','green'],acts:['open','close','show','hide'],need:5,bg:'#c8b193'},
+{name:'Gardens',desc:'Gather and observe',icon:'✿',n:['flower','leaf','mushroom','stone','feather','butterfly','bird','tree'],colors:['green','yellow','red','purple','white'],acts:['take','give','show','hide'],need:8,bg:'#b6c79a'},
+{name:'Old town',desc:'Lost objects and artifacts',icon:'⌂',n:['book','scroll','gem','ring','vase','candle','key','crown','shield','sword'],colors:['blue','purple','white','black','orange'],acts:['open','close','give','take'],need:12,bg:'#d0bd9e'},
+{name:'Highlands',desc:'Landmarks and supplies',icon:'▲',n:['mountain','bridge','house','tower','well','stone','tree','feather','lamp','rope'],colors:['green','blue','white','black','yellow'],acts:['show','hide','give','take'],need:16,bg:'#aabcc4'}
+];
+const PERSON={i:'●',you:'○',merchant:'◆',guard:'▲',sailor:'■',farmer:'◇',child:'★',traveler:'⬟'};
+const TIME={past:'←',present:'·',future:'→'};
+const EXTRA=['and','not','at','to','from','with','near','inside','outside','want','have','need','find','bring','see','keep','leave','here','there','now','later','before','after','this','that','the','a','again','only','also','because','but','if','then','is','can','will','where','what','who','yes','no','many','few','big','small','old','new','good','bad'];
+const LOC={harbor:'⚓',market:'◈',workshop:'⚒',gardens:'✿',oldtown:'⌂',highlands:'▲'};
+const placeKeys=Object.keys(LOC);
+const roots=[...Object.keys(N),...Object.keys(C),...Object.keys(A),...Q,...Object.keys(PERSON),...Object.keys(TIME),...EXTRA.filter(r=>['and','not','at','near','inside','outside','from','to','want','have','need','find','bring','see','keep','leave'].includes(r)),...placeKeys];
+const syll=['ka','ve','nu','ri','to','sha','lo','mi','da','ze','ko','na','su','te','ra','fi','bo','ya','lu','chi','mo','ke','sa','vi','po','ne','ha','do','ru','ki','se','ta','va','jo','bi','me','zu','go'];
+const KEY='language-lard-v41';
+function fresh(previousLex){
+const families=[
+{on:['k','t','m','n','s','v','r','l','d','p','sh','z'],v:['a','e','i','o','u'],end:['','n','r','s','k','l']},
+{on:['b','g','d','f','h','j','w','y','th','kh','m','n'],v:['a','o','u','ai','ei'],end:['','m','n','th','r']},
+{on:['ch','ts','s','k','r','n','m','t','p','zh','l'],v:['i','e','a','u','ya'],end:['','sh','n','t','k']},
+{on:['l','r','m','n','f','v','s','h','b','d'],v:['ae','i','e','oa','u','a'],end:['','l','r','m','s']}
+];
+let family=pick(families),lex={},used=new Set;
+for(const r of shuffle(roots)){let w;do{let length=Math.random()<.2?1:Math.random()<.8?2:3;w=Array.from({length},()=>pick(family.on)+pick(family.v)+(Math.random()<.3?pick(family.end):'')).join('')}while(used.has(w)||w.length>10||w===previousLex?.[r]);used.add(w);lex[r]=w}
+return {lex,order:Math.random()<.5?'NC':'CN',verbFirst:Math.random()<.5,numberLast:Math.random()<.5,syntax:pick(['SVO','SOV','VSO','OSV']),tenseFirst:Math.random()<.5,articleFirst:Math.random()<.5,locFirst:Math.random()<.5,loc:0,turn:0,correct:0,wrong:0,dict:{},seen:{},tested:{},history:[],visits:[0,0,0,0,0,0],current:null,tab:'explore',coins:0,feedback:'',help:0}
+}
+let state;try{state=JSON.parse(localStorage.getItem(KEY))||fresh(JSON.parse(localStorage.getItem('language-lard-v1')||'null')?.lex);if(!state.lex||!state.tested||!state.history||!state.syntax||!roots.every(r=>state.lex[r]))state=fresh(state.lex)}catch(e){state=fresh()}
+let saveOK=true;function save(){try{localStorage.setItem(KEY,JSON.stringify(state));saveOK=true}catch(e){saveOK=false}}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function count(r){return state.seen[r]||0}
+const VERB={have:'⊕',want:'☆',need:'!',find:'⌕',bring:'↦',see:'◉',keep:'⊡',leave:'↗',give:'⇢',take:'⇠',show:'⊙',hide:'⊘',buy:'＋',sell:'−',open:'□',close:'▣'};
+const REL={at:'@',near:'≈',inside:'⊂',outside:'⊃',from:'←',to:'→'};
+function difficulty(){return state.correct>=15?3:state.correct>=6?2:1}
+function object(n,c,q){return {n,c,q}}
+function nounPhrase(o){let p=state.order==='NC'?[o.n,o.c]:[o.c,o.n];state.numberLast?p.push(o.q):p.unshift(o.q);if(o.article)state.articleFirst?p.unshift(o.article):p.push(o.article);return p.filter(Boolean)}
+function clause(x){
+ const subject=[x.person],objectWords=nounPhrase(x.o),verb=[x.act];
+ if(x.negative)verb.unshift('not');
+ let parts={S:subject,V:verb,O:objectWords};
+ let out=state.syntax.split('').flatMap(k=>parts[k]);state.tenseFirst?out.unshift(x.time):out.push(x.time);
+ if(x.rel&&x.location){const loc=[x.rel,x.location];state.locFirst?out.unshift(...loc):out.push(...loc)}
+ return out
+}
+function phrase(e){return [...clause(e),...(e.second?['and',...clause(e.second)]:[])]}
+function strip(e,masked=false){
+ const parts=x=>'<span class="ctx-unit"><span class="ctx-symbol">'+PERSON[x.person]+'</span><span class="ctx-time">'+TIME[x.time]+'</span></span><span class="ctx-unit"><span class="ctx-symbol">'+(x.negative?'¬':'')+VERB[x.act]+'</span></span><span class="ctx-unit"><span class="ctx-count">'+(Q.indexOf(x.o.q)+1)+'</span><span class="ctx-symbol">'+N[x.o.n]+'</span><i class="ctx-dot" style="background:'+C[x.o.c]+'"></i></span>'+(x.rel?'<span class="ctx-unit"><span class="ctx-time">'+REL[x.rel]+'</span><span class="ctx-symbol">'+LOC[x.location]+'</span></span>':'');
+ return '<div class="context-strip">'+parts(e)+(e.second?'<span class="ctx-divider">/</span>'+parts(e.second):'')+'</div>'
+}
+function publicKey(x){return JSON.stringify([x.person,x.time,x.act,x.negative||false,x.o.n,x.o.c,x.o.q,x.rel||null,x.location||null,x.second?publicKey(x.second):null])}
+
+function art(i){let bg=places[i].bg;const s=['<path d="M0 105Q85 75 155 102T320 90V180H0Z" fill="#6d9b99"/><path d="M30 105h75v10H30zM40 115v43m50-43v43" stroke="#755c45" stroke-width="7"/><path d="M224 40v69h-52z" fill="#faf0d2"/>','<path d="M0 95h320v85H0z" fill="#b89d73"/><path d="M28 50h105v80H28zM190 45h110v85H190z" fill="#f0d7a6"/><path d="M12 52l70-35 67 35zM174 47l70-30 71 30z" fill="#9a6650"/>','<path d="M20 65L100 25l80 40v88H20zM187 48h110v105H187z" fill="#8f7960"/><path d="M42 80h46v52H42zM209 67h68v56h-68z" fill="#efd5a1"/>','<path d="M0 125Q80 65 160 110T320 90V180H0z" fill="#819f73"/><g fill="#4e7657"><circle cx="45" cy="60" r="30"/><circle cx="270" cy="51" r="38"/></g><path d="M45 60v80m225-89v90" stroke="#806f50" stroke-width="6"/>','<path d="M26 55h72v95H26zM115 35h82v115h-82zM222 70h75v80h-75z" fill="#a88e74"/><path d="M20 56l43-34 43 34m4-21 45-28 48 28m13 36 43-30 44 30" stroke="#755e51" stroke-width="9" fill="none"/>','<path d="M0 125L78 18l68 95 72-86 102 103v50H0z" fill="#788f91"/><path d="M52 54l26-36 27 38-27-11zM191 58l27-31 30 39-30-13z" fill="#efeee0"/>'][i];return '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="'+bg+'"/><circle cx="251" cy="35" r="19" fill="#f4dfaa" opacity=".8"/>'+s+'<path d="M0 157Q90 140 180 153T320 146V180H0z" fill="#526e58" opacity=".38"/></svg>'}
+function record(e){for(const r of new Set(e.words))state.seen[r]=count(r)+1;state.history.push({words:[...e.words],event:JSON.parse(JSON.stringify(e.event)),loc:state.loc,kind:e.kind,known:e.kind==='observe'});if(state.history.length>1000)state.history.shift()}
+function exposure(r){return state.history.filter(h=>h.known&&h.words.includes(r)).length}
+function weak(r){const t=state.tested[r]||{ok:0,bad:0};return exposure(r)*2+t.ok-t.bad*3}
+function sample(arr,known=false){const pool=known?arr.filter(r=>exposure(r)>0):arr;return pick(pool.length?pool:arr)}
+function pools(){const p=places[state.loc],d=difficulty();return {person:Object.keys(PERSON).slice(0,Math.min(8,4+d)),time:Object.keys(TIME),act:[...new Set(['have','want','need','see','bring','find',...p.acts,...(d>=2?['keep','leave']:[])])],n:p.n,c:p.colors,q:Q,article:['the','a'],rel:['at','near','inside','outside','from','to'],location:placeKeys}}
+function drawClause(known=false){const p=pools();return {person:sample(p.person,known),time:sample(p.time,known),act:sample(p.act,known),negative:false,o:{n:sample(p.n,known),c:sample(p.c,known),q:sample(p.q,known),article:null},rel:sample(p.rel.slice(0,3),known),location:sample([placeKeys[state.loc],...p.location.slice(0,3)],known)}}
+function clone(x){return JSON.parse(JSON.stringify(x))}
+const dimensions=['person','time','act','n','c','q','rel','location','negative'];
+function setDim(x,k,v){if(['n','c','q'].includes(k))x.o[k]=v;else x[k]=v}
+function getDim(x,k){return ['n','c','q'].includes(k)?x.o[k]:x[k]}
+function choicesFor(k,x){if(k==='negative')return [false,true];return pools()[k]||[]}
+function observe(force){
+ const previous=state.history.filter(h=>h.loc===state.loc&&h.known&&h.event).at(-1);
+ let event=force?clone(force):previous?clone(previous.event):drawClause();
+ if(!force&&previous){delete event.second;const keys=shuffle(dimensions.filter(k=>k!=='negative'||state.turn>=12));const k=keys[0];let vals=choicesFor(k,event).filter(v=>v!==getDim(event,k));if(vals.length){vals=shuffle(vals).sort((a,b)=>weak(String(a))-weak(String(b)));setDim(event,k,vals[0])}
+ if(state.turn>=8&&state.turn%4===0){const k2=keys[1];const v=choicesFor(k2,event).filter(x=>x!==getDim(event,k2));if(v.length)setDim(event,k2,pick(v))}
+ }
+ if(!force&&state.turn>=14&&state.turn%5===0){event.second=drawClause(true);event.second.o.article=null}
+ return {kind:'observe',event,words:phrase(event),done:false}
+}
+function makeTask(){
+ const hist=state.history.filter(h=>h.loc===state.loc&&h.known&&h.event);if(hist.length<4)return null;
+ let event=clone(pick(hist.slice(-18)).event);delete event.second;
+ let variants=[];
+ for(const k of shuffle(dimensions)){if(k==='negative'&&exposure('not')===0)continue;for(const v of shuffle(choicesFor(k,event))){if(v===getDim(event,k)|| (k!=='negative'&&exposure(v)<1))continue;const x=clone(event);setDim(x,k,v);if(phrase(x).every(r=>exposure(r)>0))variants.push(x)}}
+ if(variants.length<4)return null;
+ // Choose a novel, recombined sentence rather than testing the last clue verbatim.
+ const recent=new Set(hist.slice(-8).map(h=>publicKey(h.event)));event=variants.find(v=>!recent.has(publicKey(v)))||pick(variants);
+ if(state.turn>=20&&Math.random()<.25&&exposure('and')>0){event.second=clone(pick(hist).event);delete event.second.second;}
+ const opts=[event],seen=new Set([publicKey(event)]);
+ for(const k of shuffle(dimensions)){if(k==='negative'&&exposure('not')===0)continue;for(const v of shuffle(choicesFor(k,event))){if(v===getDim(event,k)||(k!=='negative'&&exposure(v)<1))continue;let x=clone(event);setDim(x,k,v);if(phrase(x).some(r=>exposure(r)===0)||seen.has(publicKey(x)))continue;seen.add(publicKey(x));opts.push(x);break}if(opts.length===4)break}
+ if(opts.length!==4)return null;
+ return {kind:'task',event,words:phrase(event),options:shuffle(opts),done:false,misses:0}
+}
+function next(force){const canTask=state.turn>=5&&state.turn%3===2;let e=force?observe(force):(canTask?makeTask():null)||observe();state.current=e;state.turn++;state.visits[state.loc]++;state.feedback='';record(e);save();render()}
+function winChoice(i){const e=state.current;if(!e||e.done||e.kind!=='task')return;const x=e.options[i],good=publicKey(x)===publicKey(e.event);
+for(const r of new Set(e.words)){state.tested[r]??={ok:0,bad:0};state.tested[r][good?'ok':'bad']++}
+if(good){state.correct++;state.coins+=3;e.done=true;state.feedback='The resident accepts. +3 marks.';state.history.at(-1).known=true}
+else{state.wrong++;e.misses++;state.feedback='The resident refuses. Try again or move on.';e.options[i].rejected=true}
+save();render()}
+function hint(){const e=state.current;if(e.kind==='task'){state.help++;e.done=true;state.feedback='The resident demonstrates the meaning.';state.history.at(-1).known=true;save();render()}else{
+ let x=clone(e.event);delete x.second;const valid=shuffle(dimensions.filter(k=>k!=='negative'||state.turn>=12));const k=valid[0];const vals=choicesFor(k,x).filter(v=>v!==getDim(x,k));setDim(x,k,pick(vals));next(x)
+}}
+function wordsHtml(words){return '<div class="utterance">'+words.map(r=>{const d=state.dict[r];return '<button class="word '+(d?.meaning?'marked':'')+'" data-word="'+r+'">'+esc(state.lex[r])+'<small>'+esc(d?.meaning||'···')+'</small></button>'}).join('')+'</div>'}
+function renderExplore(){const e=state.current,p=places[state.loc];if(!e||!e.event){next();return}const revealed=e.kind==='observe'||e.done;
+$('main').innerHTML='<div class="row"><div><div class="eyebrow">'+(e.kind==='task'?'Resident request':'Conversation')+'</div><h2>'+p.name+'</h2></div><span class="sub">Visit '+state.visits[state.loc]+'</span></div><div class="immersion">'+wordsHtml(e.words)+(revealed?strip(e.event):'<div class="sub">Choose the matching situation.</div>')+'</div>'+(e.kind==='task'&&!e.done?'<div class="choices">'+e.options.map((x,i)=>'<button class="choice" data-choice="'+i+'" '+(x.rejected?'disabled':'')+'>'+strip(x)+'</button>').join('')+'</div>':'')+'<div class="feedback">'+esc(state.feedback||(e.kind==='task'?'Use your dictionary to interpret the sentence.':'Tap a word to record your own interpretation.'))+'</div><div class="bar">'+(e.kind==='task'&&!e.done?'<button class="secondary" data-action="hint">Observe response</button><button class="secondary" data-action="skip">Move on</button>':'<button class="secondary" data-action="hint">Related clue</button><button class="primary" data-action="next">Continue →</button>')+'</div>'}
+
+let page=0,dictMode='all';
+function dictRoots(){return Object.keys(state.seen).filter(r=>dictMode==='all'||!state.dict[r]?.meaning).sort((a,b)=>state.lex[a].localeCompare(state.lex[b]))}
+function renderDict(){const roots=dictRoots(),pages=Math.max(1,Math.ceil(roots.length/5));page=clamp(page,0,pages-1);$('main').innerHTML='<div class="row"><h2>Field dictionary</h2><button class="secondary" data-action="filter">'+(dictMode==='all'?'All words':'Unknown only')+'</button></div><p class="sub">'+Object.values(state.dict).filter(d=>d.meaning).length+' interpretations · '+Object.keys(state.seen).length+' encountered</p><div class="dict">'+(roots.length?roots.slice(page*5,page*5+5).map(r=>'<button class="entry" data-word="'+r+'"><div><strong>'+esc(state.lex[r])+'</strong><small>'+count(r)+' encounters · '+esc(state.dict[r]?.confidence||'Unsure')+'</small></div><em>'+esc(state.dict[r]?.meaning||'—')+'</em></button>').join(''):'<div class="empty">No words in this view yet.</div>')+'</div><div class="pagination"><button class="secondary" data-action="prev" '+(!page?'disabled':'')+'>←</button><span class="sub">'+(page+1)+' / '+pages+'</span><button class="secondary" data-action="pageNext" '+(page>=pages-1?'disabled':'')+'>→</button></div>'}
+function renderMap(){ $('main').innerHTML='<div class="row"><h2>Expedition map</h2><span class="sub">'+state.correct+' requests completed</span></div><p class="sub">Help residents to gain access to new districts.</p><div class="map">'+places.map((p,i)=>'<button class="place '+(state.loc===i?'current':'')+'" data-place="'+i+'" '+(state.correct<p.need?'disabled':'')+'>'+art(i)+'<span>'+esc(p.name)+'</span><small>'+(state.correct<p.need?'Unlock at '+p.need+' requests':p.desc)+'</small></button>').join('')+'</div><div class="bar"><button class="secondary" data-action="settings">Expedition settings</button><button class="primary" data-tab="explore">Resume →</button></div>'}
+function renderSettings(){ $('main').innerHTML='<h2>Expedition settings</h2><div class="status">Language structure and vocabulary are generated when a new expedition begins. Your progress and notes save to this browser automatically.</div><p>There are '+roots.length+' possible root words across six districts, with a working subset used in generated sentences. The visual clues and requests are generated locally.</p><div style="flex:1"></div><button class="secondary" data-action="export">Export progress</button><button class="secondary" data-action="import">Import progress</button><button class="secondary" data-action="reset">Start new expedition</button><button class="primary" data-tab="map">Back to map</button>'}
+function render(){ $('subtitle').textContent=places[state.loc].name+' · Deep immersion';$('stats').innerHTML='<b>'+state.coins+' marks</b><br><small>'+Object.keys(state.seen).length+' words seen</small>';document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));if(state.tab==='map')renderMap();else if(state.tab==='dictionary')renderDict();else if(state.tab==='settings')renderSettings();else renderExplore();if(!saveOK)$('subtitle').textContent='Local save unavailable — export progress'}
+let editing=null,conf='Unsure',ev=0;
+const vv=window.visualViewport;
+let stableHeight=vv?vv.height:window.innerHeight,stableWidth=window.innerWidth,keyboardGuard=false,guardTimer;
+document.documentElement.style.setProperty('--h',stableHeight+'px');
+function resize(){
+ const w=window.innerWidth,h=vv?vv.height:window.innerHeight;
+ if($('editor').classList.contains('open')||keyboardGuard)return;
+ if(Math.abs(w-stableWidth)>30||h>stableHeight||Math.abs(h-stableHeight)<85){stableWidth=w;stableHeight=h;document.documentElement.style.setProperty('--h',stableHeight+'px')}
+}
+if(vv)vv.addEventListener('resize',resize);window.addEventListener('resize',resize);
+window.addEventListener('orientationchange',()=>setTimeout(()=>{if(!editing){stableWidth=window.innerWidth;stableHeight=vv?vv.height:window.innerHeight;document.documentElement.style.setProperty('--h',stableHeight+'px')}},350));
+function showConfidence(){ $('confidence').innerHTML=['Unsure','Likely','Confident'].map(c=>'<button data-conf="'+c+'" class="'+(conf===c?'selected':'')+'">'+c+'</button>').join('')}
+function evidence(){let hits=state.history.filter(h=>h.words.includes(editing)&&h.known).reverse();ev=clamp(ev,0,Math.max(0,hits.length-1));const h=hits[ev];$('evidence').innerHTML=h?'<div class="utterance">'+esc(h.words.map(r=>state.lex[r]).join(' '))+'</div>'+strip(h.event)+'<span class="note">'+esc(places[h.loc].name)+'</span>':'No demonstrated examples yet. Keep exploring.';$('evCount').textContent=hits.length?(ev+1)+' / '+hits.length+' examples':'0 examples';$('evPrev').disabled=ev===0;$('evNext').disabled=ev>=hits.length-1}
+function openEditor(r){clearTimeout(guardTimer);keyboardGuard=true;editing=r;ev=0;conf=state.dict[r]?.confidence||'Unsure';$('editWord').textContent=state.lex[r];$('meaning').value=state.dict[r]?.meaning||'';$('editor').classList.add('open');showConfidence();evidence()}
+function closeEditor(){if(!editing)return;state.dict[editing]={meaning:$('meaning').value.trim(),confidence:conf};save();editing=null;$('meaning').blur();$('editor').classList.remove('open');render();clearTimeout(guardTimer);guardTimer=setTimeout(()=>{keyboardGuard=false;resize()},900)}
+
+$('saveMeaning').onclick=closeEditor;$('closeEditor').onclick=closeEditor;$('evPrev').onclick=()=>{ev--;evidence()};$('evNext').onclick=()=>{ev++;evidence()};$('meaning').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();closeEditor()}});$('confidence').onclick=e=>{const b=e.target.closest('[data-conf]');if(b){conf=b.dataset.conf;showConfidence()}};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.word){openEditor(d.word);return}if(d.tab){state.tab=d.tab;save();render();return}if(d.place!==undefined){const i=+d.place;if(state.correct<places[i].need)return;if(i!==state.loc){state.loc=i;state.tab='explore';next()}else{state.tab='explore';save();render()}return}if(d.choice!==undefined){winChoice(+d.choice);return}switch(d.action){case'next':next();break;case'hint':hint();break;case'skip':next();break;case'prev':page--;render();break;case'pageNext':page++;render();break;case'filter':dictMode=dictMode==='all'?'unknown':'all';page=0;render();break;case'settings':state.tab='settings';render();break;case'reset':if(confirm('Start a new run with a completely new language? Your current notes and progress will be replaced.')){state=fresh(state.lex);page=0;dictMode='all';save();next()}break;case'export':{const blob=new Blob([JSON.stringify(state)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='language-lard-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);break}case'import':{const f=document.createElement('input');f.type='file';f.accept='.json,application/json';f.onchange=async()=>{try{const s=JSON.parse(await f.files[0].text());if(!s.lex||!s.syntax||!roots.every(r=>typeof s.lex[r]==='string')||!Array.isArray(s.history)||!s.dict||!s.seen||!s.tested||!places[s.loc])throw Error();if(confirm('Replace your current expedition with this save?')){state=s;state.tab='explore';save();render()}}catch(err){alert('Invalid expedition save.')}};f.click();break}}});
+resize();render();
+</script></body></html>
