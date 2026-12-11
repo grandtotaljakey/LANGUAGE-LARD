@@ -17,7 +17,7 @@ const locations=[
 {name:'Village archive',desc:'Books, writing and longer speech',bg:'#c4b2a0',items:[['book','blue',60,101],['scroll','white',118,101],['book','red',176,101],['lamp','yellow',233,101],['key','yellow',296,101],['bottle','blue',307,160]],ground:'#bda78d'}
 ];
 const nouns=[...new Set(locations.flatMap(p=>p.items.map(o=>o[0])))];
-const roots=[...nouns,...Object.keys(colors),'this','is','i','you','see','show','give','take','have','want','please','one','two','three','and','not','here','there','big','small','like','read','open'];
+const roots=[...nouns,...Object.keys(colors),'this','is','i','you','see','show','give','take','have','want','please','one','two','three','and','like'];
 const KEY='language-lard-v5';
 function newRun(previous){
  const families=[['k t m n s v r l d p sh z','a e i o u','n r s k l'],['b g d f h j w y th kh m n','a o u ai ei','m n th r'],['ch ts s k r n m t p zh l','i e a u ya','sh n t k'],['l r m n f v s h b d','ae i e oa u a','l r m s']];
@@ -50,7 +50,7 @@ function encounter(e){e.words=speech(e);state.event=e;state.turn++;for(const r o
 function exposed(r){return state.history.filter(e=>e.kind!=='ask'&&e.words.includes(r)).length}
 function level(){return state.wins>=12&&state.streak>=2?3:state.wins>=4?2:1}
 function targetPosition(o){return {x:clamp(o.x+24,22,338),y:clamp(o.y+42,138,211)}}
-function moveTo(o){const p=targetPosition(o);state.pos=p;state.guide={x:clamp(p.x-33,18,335),y:p.y-3}}
+let walkFrom=null;function moveTo(o){const p=targetPosition(o);walkFrom={pos:copy(state.pos),guide:copy(state.guide)};state.pos=p;state.guide={x:clamp(p.x-33,18,335),y:p.y-3}}
 function weak(r){return exposed(r)+(state.skill[r]?.ok||0)*.6-(state.skill[r]?.bad||0)*1.2}
 function demonstration(id,kind,detail){
  const o=obj(id);state.selected=id;moveTo(o);
@@ -64,7 +64,7 @@ function demonstration(id,kind,detail){
 function teach(id,repeat=false){
  const o=obj(id);if(!o)return;
  state.task=null;
- if(repeat&&state.event&&state.event.kind!=='ask'&&state.event.loc===state.loc&&state.event.id===id){const old=state.event;demonstration(id,old.kind,old.detail);return}
+ if(repeat&&state.event&&state.event.kind!=='ask'&&state.event.loc===state.loc&&state.event.id===id){const old=state.event;if(old.kind==='contrast'){encounter(copy(old));return}demonstration(id,old.kind,old.detail);return}
  const local=state.history.filter(e=>e.loc===state.loc&&e.id===id&&e.kind!=='ask');
  let kind;
  if(!local.length)kind='label';
@@ -73,11 +73,12 @@ function teach(id,repeat=false){
  else if(local.length===3)kind='hold';
  else if(local.length===4)kind='take';
  else{const kinds=['label','point','show','give','hold','take','own','like'];kind=shuffle(kinds).sort((a,b)=>{const cost=k=>speech({loc:state.loc,id,kind:k,detail:1}).reduce((sum,r)=>sum+weak(r),0);return cost(a)-cost(b)})[0]}
- demonstration(id,kind);
+ if(level()>=3&&local.length>=5&&Math.random()<.22){const other=pick(things().filter(x=>x.id!==id));state.selected=id;moveTo(o);state.feedback='Mira compares two objects.';encounter({loc:state.loc,id,other:other.id,kind:'contrast',detail:1});return}demonstration(id,kind);
 }
 function nextLesson(){
  if(state.task){return}
  const list=things();
+ if(state.review&&state.review.loc===state.loc){const rev=state.review;state.review=null;demonstration(rev.id,rev.action,1);return}
  const local=state.history.filter(e=>e.loc===state.loc&&e.kind!=='ask');
  // Revisit the same concept across different visible objects before adding another verb.
  let id=state.selected;
@@ -107,13 +108,13 @@ function respond(action){
  if(!state.task||state.selected===null)return;
  const t=state.task,good=t.id===state.selected&&t.action===action;state.tries++;
  for(const r of new Set(state.event.words)){state.skill[r]??={ok:0,bad:0};state.skill[r][good?'ok':'bad']++}
- if(good){state.wins++;state.streak++;state.coins+=3;state.task=null;const id=state.selected;const o=obj(id);moveTo(o);
+ if(good){state.review=null;state.wins++;state.streak++;state.coins+=3;state.task=null;const id=state.selected;const o=obj(id);moveTo(o);
  if(action==='give'){state.guideHolding={loc:state.loc,id};state.inventory=null}
  if(action==='take')state.inventory={loc:state.loc,id};
  state.feedback='Mira smiles and nods. +3 trade marks.';state.event.result='yes';save();
- }else{state.streak=0;t.attempts++;state.feedback='Mira shakes her head. Try a different object or action.';state.event.result='no';save()}
+ }else{state.streak=0;t.attempts++;state.review={loc:t.loc,id:t.id,action:t.action};state.feedback='Mira shakes her head. Try a different object or action.';state.event.result='no';save()}
 }
-function clue(){if(state.task){const t=state.task;state.task=null;demonstration(t.id,t.action,t.detail);state.feedback='Mira demonstrates instead. No marks earned.';save()}else if(state.event){const e=state.event;const o=obj(e.id);const options=things().filter(x=>x.id!==o.id&&(x.n===o.n||x.c===o.c));if(options.length)demonstration(pick(options).id,e.kind==='ask'?'label':e.kind,e.detail);else nextLesson()}}
+function clue(){if(state.task){const t=state.task;state.task=null;demonstration(t.id,t.action,t.detail);state.feedback='Mira demonstrates instead. No marks earned.';save()}else if(state.event){const e=state.event;const o=obj(e.id);const options=things().filter(x=>x.id!==o.id&&(x.n===o.n||x.c===o.c));if(options.length)demonstration(pick(options).id,['ask','contrast'].includes(e.kind)?'label':e.kind,e.detail);else nextLesson()}}
 function travel(i){state.loc=i;state.visits[i]++;state.tab='walk';state.selected=null;state.task=null;state.event=null;state.feedback='';state.pos={x:180,y:205};state.guide={x:143,y:201};teach(0)}
 function itemArt(o){
  const c=colors[o.c]||'#a17a53',stroke='#554e3a';
@@ -142,9 +143,9 @@ function landscape(loc){
  if(loc===3)bg+='<rect width="360" height="130" fill="#c8b49b"/><path d="M0 130H360V250H0Z" fill="#ae9278"/><path d="M5 13H355V65H5Z" fill="#7e604b"/><path d="M12 18H348V59H12Z" fill="#ac8d6b"/>'+Array.from({length:22},(_,i)=>'<rect x="'+(17+i*15)+'" y="'+(22+(i%3)*4)+'" width="10" height="'+(34-(i%3)*4)+'" rx="1" fill="'+['#a45c4e','#71865c','#6f8597','#b8a06a'][i%4]+'"/>').join('')+'<path d="M30 73H330V122H30Z" fill="#8e6b4e"/><path d="M25 72H335V82H25Z" fill="#c4a077"/><path d="M0 185H360M0 220H360M90 130v120m90-120v120m90-120v120" stroke="#94775e" opacity=".45"/>';
  return bg;
 }
-function person(x,y,guide,pose='',facing=1){
+function person(x,y,guide,pose='',facing=1,from=null){
  const dress=guide?'#7d9470':'#647e9b',hair=guide?'#704e3a':'#594c3c';
- return '<g transform="translate('+x+' '+y+')"><ellipse cy="3" rx="15" ry="5" fill="#354634" opacity=".16"/><g transform="scale('+facing+' 1)"><path d="M-6-12L-7 1M6-12L7 1" stroke="#695342" stroke-width="5" stroke-linecap="round"/><path d="M-10-37Q0-42 10-37L14-11H-14Z" fill="'+dress+'" stroke="#53664f"/><path d="M-8-33L-16-18" stroke="#d5ae88" stroke-width="5" stroke-linecap="round"/><path d="'+(pose==='point'?'M8-32L24-37':pose==='hold'?'M8-32L19-24':'M8-32L16-19')+'" stroke="#d5ae88" stroke-width="5" stroke-linecap="round"/><circle cy="-48" r="11" fill="#dcb28d" stroke="#a17d60"/><path d="M-11-47Q-16-64 0-63Q13-63 12-47L7-53Q-3-48-9-54Z" fill="'+hair+'"/>'+(guide?'<path d="M-11-49q-5 14 1 21l5-13M10-49q6 12 1 21l-5-13" fill="'+hair+'"/>':'')+'<circle cx="5" cy="-48" r="1.2" fill="#483d36"/><path d="M3-43q3 2 5-1" stroke="#8d614d" stroke-width="1" fill="none"/></g>'+(guide?'<text y="-70" text-anchor="middle" font-size="9" fill="#3a5540" font-weight="700">Mira</text>':'<text y="14" text-anchor="middle" font-size="9" fill="#4b5546">You</text>')+'</g>'
+ return '<g transform="translate('+x+' '+y+')">'+(from?'<animateTransform attributeName="transform" type="translate" from="'+from.x+' '+from.y+'" to="'+x+' '+y+'" dur=".42s" fill="freeze"/>':'')+'<ellipse cy="3" rx="15" ry="5" fill="#354634" opacity=".16"/><g transform="scale('+facing+' 1)"><path d="M-6-12L-7 1M6-12L7 1" stroke="#695342" stroke-width="5" stroke-linecap="round"/><path d="M-10-37Q0-42 10-37L14-11H-14Z" fill="'+dress+'" stroke="#53664f"/><path d="M-8-33L-16-18" stroke="#d5ae88" stroke-width="5" stroke-linecap="round"/><path d="'+(pose==='point'?'M8-32L24-37':pose==='hold'?'M8-32L19-24':'M8-32L16-19')+'" stroke="#d5ae88" stroke-width="5" stroke-linecap="round"/><circle cy="-48" r="11" fill="#dcb28d" stroke="#a17d60"/><path d="M-11-47Q-16-64 0-63Q13-63 12-47L7-53Q-3-48-9-54Z" fill="'+hair+'"/>'+(guide?'<path d="M-11-49q-5 14 1 21l5-13M10-49q6 12 1 21l-5-13" fill="'+hair+'"/>':'')+'<circle cx="5" cy="-48" r="1.2" fill="#483d36"/><path d="M3-43q3 2 5-1" stroke="#8d614d" stroke-width="1" fill="none"/></g>'+(guide?'<text y="-70" text-anchor="middle" font-size="9" fill="#3a5540" font-weight="700">Mira</text>':'<text y="14" text-anchor="middle" font-size="9" fill="#4b5546">You</text>')+'</g>'
 }
 function sceneSvg(loc,event=null,interactive=false){
  const list=things(loc),active=event&&event.kind!=='ask'?event.id:null,selected=interactive?state.selected:active;
@@ -160,12 +161,13 @@ function sceneSvg(loc,event=null,interactive=false){
  if(interactive)body+='<g fill="transparent"><rect data-ground="1" x="0" y="190" width="360" height="60" style="cursor:pointer"/></g>';
  const hand=['give','take','show','hold','own'].includes(kind)&&visible;
  const fx=o&&o.x<g.x?-1:1;
- body+=person(g.x,g.y,true,hand?'hold':visible?'point':'',fx)+person(px.x,px.y,false,kind==='hold'?'hold':'',px.x>g.x?-1:1);
+ body+=person(g.x,g.y,true,hand?'hold':visible?'point':'',fx,interactive?walkFrom?.guide:null)+person(px.x,px.y,false,kind==='hold'?'hold':'',px.x>g.x?-1:1,interactive?walkFrom?.pos:null);if(interactive)walkFrom=null;
  if(o&&visible){
+ if(kind==='contrast'){const other=obj(event.other,loc);body+='<path d="M'+o.x+' '+(o.y-23)+' Q'+((o.x+other.x)/2)+' '+(Math.min(o.y,other.y)-45)+' '+other.x+' '+(other.y-23)+'" stroke="#fff2b2" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/><circle cx="'+other.x+'" cy="'+(other.y-24)+'" r="4" fill="#fff2b2"/>'}
  if(hand){
  const giver=kind==='give',take=kind==='take',holder=kind==='hold';const tx=holder||giver?px.x-11:g.x+fx*19,ty=holder||giver?px.y-24:g.y-27;
  const from=giver?{x:g.x+fx*19,y:g.y-27}:take?{x:px.x-11,y:px.y-24}:{x:o.x,y:o.y};
- body+='<g transform="translate('+tx+' '+ty+')"><g><animateTransform attributeName="transform" type="translate" from="'+(from.x-tx)+' '+(from.y-ty)+'" to="0 0" dur=".65s" fill="freeze"/><g transform="scale(.45)">'+itemArt(o)+'</g></g></g>';
+ body+='<g transform="translate('+tx+' '+ty+')"><g><animateTransform attributeName="transform" type="translate" from="'+(from.x-tx)+' '+(from.y-ty)+'" to="0 0" begin=".42s" dur=".65s" fill="freeze"/><g transform="scale(.45)">'+itemArt(o)+'</g></g></g>';
  }else{body+='<path d="M'+(g.x+fx*23)+' '+(g.y-37)+' Q'+((g.x+o.x)/2)+' '+(o.y-18)+' '+o.x+' '+(o.y-22)+'" stroke="#fff2b2" stroke-width="2" stroke-dasharray="3 4" fill="none"/><circle cx="'+o.x+'" cy="'+(o.y-24)+'" r="3" fill="#fff2b2"/>'}
  }
  if(interactive&&state.task&&state.selected!==null)body+='<circle cx="'+obj(state.selected).x+'" cy="'+(obj(state.selected).y-26)+'" r="4" fill="#315b47"/>';
@@ -195,7 +197,7 @@ $('saveWord').onclick=closeEditor;$('closeEditor').onclick=closeEditor;$('evPrev
 function handleObject(id){if(state.task){state.selected=id;moveTo(obj(id));state.feedback='';save()}else teach(id);render()}
 document.addEventListener('click',e=>{
  const hot=e.target.closest('[data-object]');if(hot){handleObject(+hot.dataset.object);return}
- const ground=e.target.closest('[data-ground]');if(ground){const svg=ground.ownerSVGElement,pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());state.pos={x:clamp(p.x,20,340),y:clamp(p.y,185,220)};state.guide={x:clamp(state.pos.x-34,18,335),y:state.pos.y-3};save();render();return}
+ const ground=e.target.closest('[data-ground]');if(ground){const svg=ground.ownerSVGElement,pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());walkFrom={pos:copy(state.pos),guide:copy(state.guide)};state.pos={x:clamp(p.x,20,340),y:clamp(p.y,185,220)};state.guide={x:clamp(state.pos.x-34,18,335),y:state.pos.y-3};save();render();return}
  const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;if(d.word){openEditor(d.word);return}if(d.tab){state.tab=d.tab;save();render();return}if(d.place!==undefined){travel(+d.place);render();return}if(d.response){respond(d.response);render();return}
  switch(d.action){
  case'next':nextLesson();break;case'practice':startTask();break;case'clue':clue();break;case'skip':state.task=null;nextLesson();break;
